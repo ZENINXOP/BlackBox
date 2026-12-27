@@ -1,0 +1,72 @@
+// Telegram - @ZENINXOP
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.lody.virtual'
+    compileSdk 35
+    buildFeatures {
+        aidl true
+    }
+    // buildToolsVersion omitted: AGP selects the version required by compileSdk (35.0.0).
+    // ndkVersion intentionally kept at 21.4.7075529 — the native engine
+    // (And64InlineHook / Substrate / IOUniformer) targets syscalls, not the SDK, so
+    // bumping the NDK adds risk with no functional benefit. If AGP 8.5 rejects r21,
+    // install NDK r25c (25.2.9519653) or r26 and update the line below.
+
+    defaultConfig {
+        minSdkVersion 21
+        //noinspection ExpiredTargetSdkVersion
+        targetSdkVersion 22
+        versionCode 1
+        versionName "1.0"
+        externalNativeBuild {
+            ndkBuild {
+                abiFilters "arm64-v8a"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    externalNativeBuild {
+        ndkBuild {
+            path file("src/main/jni/Android.mk")
+        }
+    }
+    ndkVersion "21.4.7075529"
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    lintOptions {
+        //IJobService need NewApi
+        warning 'NewApi', 'OnClick'
+        checkReleaseBuilds false
+
+        abortOnError false
+    }
+
+
+    dependencies {
+        implementation fileTree(include: ['*.jar'], dir: 'libs')
+        implementation "me.weishu:free_reflection:3.0.1"
+        implementation "org.lsposed.hiddenapibypass:hiddenapibypass:6.1"
+    }
+
+    repositories {
+        maven { url 'https://jitpack.io' }
+
+        google()
+        mavenCentral()
+    }
+
+    tasks.withType(JavaCompile).tap {
+        configureEach {
+            options.compilerArgs << "-Xprefer:source"
+        }
+    }
+}

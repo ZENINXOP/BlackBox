@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telegram - @ZENINXOP -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/main_setting"
+        android:title="@string/settings_title"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/main_reboot"
+        android:title="@string/menu_reboot"
+        app:showAsAction="never" />
+
+</menu>

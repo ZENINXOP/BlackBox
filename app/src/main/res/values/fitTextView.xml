@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telegram - @ZENINXOP -->
+<resources>
+    <declare-styleable name="FitTextView">
+        <attr name="ftMinTextSize" format="dimension"/>
+        <attr name="ftMaxTextSize" format="dimension"/>
+    </declare-styleable>
+</resources>

@@ -1,0 +1,3 @@
+// Telegram - @ZENINXOP
+include ':lib', ':app'
+rootProject.name="VirtualApp"

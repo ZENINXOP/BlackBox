@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telegram - @ZENINXOP -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:lv="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="60dp"
+    android:background="?attr/selectableItemBackground">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:gravity="center_vertical" android:orientation="horizontal"
+        android:paddingStart="16dp" android:paddingEnd="20dp">
+        <ImageView android:id="@+id/item_app_checked" android:layout_width="30dp"
+            android:layout_height="30dp" android:src="@drawable/ic_no_check" />
+        <ImageView android:id="@+id/item_app_icon" android:layout_width="40dp"
+            android:layout_height="40dp" android:layout_marginStart="20dp" />
+        <TextView android:id="@+id/item_app_name" android:layout_width="0dp"
+            android:layout_height="wrap_content" android:layout_weight="1"
+            android:layout_marginStart="8dp" android:ellipsize="end"
+            android:singleLine="true" android:textColor="@color/primary_text"
+            android:textSize="15sp" android:textStyle="bold" />
+    </LinearLayout>
+    <io.virtualapp.widgets.LabelView android:id="@+id/item_app_clone_count"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start" android:visibility="invisible"
+        lv:lv_background_color="@color/colorPrimary" lv:lv_fill_triangle="true"
+        lv:lv_gravity="BOTTOM_LEFT" lv:lv_text="2" lv:lv_text_all_caps="false"
+        lv:lv_text_color="@android:color/white" lv:lv_text_size="12sp" />
+</FrameLayout>

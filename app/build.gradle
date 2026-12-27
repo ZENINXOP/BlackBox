@@ -1,0 +1,92 @@
+// Telegram - @ZENINXOP
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'io.virtualapp'
+    compileSdk 36
+    defaultConfig {
+        applicationId "io.va.exposed64"
+        minSdkVersion 21
+        targetSdkVersion 35
+        versionCode 1
+        versionName "1.0.0"
+        multiDexEnabled false
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a", "x86_64"
+        }
+    }
+    buildFeatures {
+        // BuildConfig is referenced (e.g. CmdReceiver uses BuildConfig.APPLICATION_ID);
+        // AGP 8 turns this feature off by default, so enable it explicitly.
+        buildConfig true
+    }
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            debuggable false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+            universalApk true
+        }
+    }
+
+    lintOptions {
+        checkReleaseBuilds false
+        // Or, if you prefer, you can continue to check for errors in release builds,
+        // but continue the build even when errors are found:
+        abortOnError false
+    }
+    aaptOptions{
+        // 启用详细的资源处理日志
+        cruncherEnabled = false
+        // 忽略资源重复警告
+        ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+    // APK output naming: VirtualApp-<version>-<abi>.apk
+    applicationVariants.all { variant ->
+        variant.outputs.each { output ->
+            def abi = output.getFilter(com.android.build.OutputFile.ABI) ?: 'universal'
+            output.outputFileName = "VirtualApp-${variant.versionName}-${abi}.apk"
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation project(':lib')
+
+    //Android Lib
+    implementation 'com.android.support:multidex:1.0.3'
+    implementation 'com.android.support:appcompat-v7:28.0.0'
+    implementation 'com.android.support:support-compat:28.0.0'
+    implementation 'com.android.support:support-core-utils:28.0.0'
+    implementation 'com.android.support:recyclerview-v7:28.0.0'
+    implementation 'com.android.support:design:28.0.0'
+    //Promise Support
+    implementation 'org.jdeferred:jdeferred-android-aar:1.2.4'
+    // ThirdParty
+    implementation 'com.jonathanfinerty.once:once:1.0.3'
+
+    implementation 'com.kyleduo.switchbutton:library:1.4.6'
+    implementation 'com.squareup.okhttp3:okhttp:3.12.13'
+
+    //Glide
+    implementation ('com.github.bumptech.glide:glide:4.8.0') {
+        exclude(group: "com.android.support")
+    }
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.8.0'
+}

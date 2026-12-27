@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Telegram - @ZENINXOP -->
+<resources>
+    <color name="colorPrimary">#6BC196</color>
+    <color name="colorPrimaryDark">#55A87E</color>
+    <color name="colorPrimaryRavel">#6BC196</color>
+    <color name="colorAccent">#6BC196</color>
+    <color name="mainTextColor">#212121</color>
+
+    <color name="primary">#3F3F3F</color>
+    <color name="primary_dark">#3F3F3F</color>
+    <color name="primary_light">#3F3F3F</color>
+    <color name="accent">#ffffff</color>
+    <color name="primary_text">#212121</color>
+    <color name="secondary_text">#757575</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="desktopColorA">#2C3B4E</color>
+    <color name="desktopColorB">#314155</color>
+    <color name="desktopColorC">#324257</color>
+    <color name="desktopColorD">#2a3646</color>
+    <color name="desktopColorE">#11000000</color>
+
+    <color name="holo_blue_dark">#33cccc</color>
+    <color name="holo_yellow_dark">#ff9640</color>
+    <color name="holo_green_dark">#67e667</color>
+    <color name="holo_purple_dark">#df38b1</color>
+    <color name="holo_red_dark">#ff4040</color>
+
+    <integer-array name="progress_colors">
+        <item>@color/holo_blue_dark</item>
+        <item>@color/holo_yellow_dark</item>
+        <item>@color/holo_green_dark</item>
+        <item>@color/holo_purple_dark</item>
+        <item>@color/holo_red_dark</item>
+    </integer-array>
+
+    <color name="transparent">#00000000</color>
+    <color name="black_20_transparent">#55000000</color>
+
+    <color name="md_transparent">#00FFFFFF</color>
+</resources>
